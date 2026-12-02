@@ -2,10 +2,10 @@ import type { APIRoute } from 'astro';
 
 const pages = [
   { path: '/', lastmod: '2026-12-02' },
-  { path: '/work/verdict', lastmod: '2026-11-19' },
-  { path: '/work/tb-amr', lastmod: '2026-11-19' },
-  { path: '/work/karnataka-transit', lastmod: '2026-11-19' },
-  { path: '/work/sweety', lastmod: '2026-11-19' },
+  { path: '/work/verdict/', lastmod: '2026-11-19' },
+  { path: '/work/tb-amr/', lastmod: '2026-11-19' },
+  { path: '/work/karnataka-transit/', lastmod: '2026-11-19' },
+  { path: '/work/sweety/', lastmod: '2026-11-19' },
 ];
 
 export const GET: APIRoute = ({ site }) => {
