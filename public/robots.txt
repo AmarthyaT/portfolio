@@ -1,6 +1,6 @@
 # Pre-launch: keep the site out of search indexes until it is announced.
 # On launch day, delete the `Disallow: /` line below and redeploy.
 User-agent: *
-Disallow: /og
+Allow: /
 
 Sitemap: https://amarthya.netlify.app/sitemap.xml
