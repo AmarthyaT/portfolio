@@ -48,12 +48,6 @@ const supporting = [
     href: 'https://huggingface.co/Amarthya11/QWEN352B',
   },
   {
-    title: 'LeetLog',
-    desc: 'Turns accepted LeetCode submissions into FSRS revision cards.',
-    tag: 'Live · Next.js · Supabase · FSRS',
-    href: 'https://leetlog-tau.vercel.app',
-  },
-  {
     title: 'Butterfly Engine',
     desc: 'Forecasting supply-chain collapse with hypergraphs.',
     tag: 'In progress · causal inference',
@@ -96,7 +90,7 @@ const supporting = [
     <div class="also">
       <div class="also__head">
         <span class="eyebrow">Also in the field</span>
-        <span class="eyebrow">02 models · 01 live product · 01 in progress</span>
+        <span class="eyebrow">02 models · 01 in progress</span>
       </div>
       <ul class="also__list">
         {supporting.map((item) => (
@@ -210,7 +204,7 @@ const supporting = [
   .also__list {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 32px;
   }
 
@@ -288,7 +282,7 @@ const supporting = [
     }
   }
 
-  @media (max-width: 720px) {
+  @media (max-width: 860px) {
     .also__list {
       grid-template-columns: minmax(0, 1fr);
     }

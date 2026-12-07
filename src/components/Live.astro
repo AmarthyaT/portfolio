@@ -1,0 +1,405 @@
+---
+/* Twelve weeks of activity, drawn as a deterministic pattern rather than a
+   screenshot. It is labelled schematic in the figure; no real user data. */
+const weeks = Array.from({ length: 12 }, (_, w) =>
+  Array.from({ length: 7 }, (_, d) => {
+    const n = (w * 7 + d * 3) % 13;
+    if (n === 0 || n === 7) return 0;
+    if (n < 3) return 1;
+    if (n < 6) return 2;
+    if (n < 10) return 3;
+    return 4;
+  })
+);
+
+const loop = [
+  {
+    num: '01',
+    title: 'Import',
+    body: 'Accepted submissions, pulled through LeetCode’s GraphQL API.',
+    tag: 'LeetCode',
+  },
+  {
+    num: '02',
+    title: 'Distil',
+    body: 'Groq writes the card from your code: pattern, approach, complexity, gotchas.',
+    tag: 'gpt-oss-120b',
+  },
+  {
+    num: '03',
+    title: 'Schedule',
+    body: 'FSRS sets the next date from a 1–4 recall rating, not a fixed calendar.',
+    tag: 'FSRS',
+  },
+  {
+    num: '04',
+    title: 'Return',
+    body: 'A weekly digest names what is due, by email or WhatsApp, on the day you pick.',
+    tag: 'Resend · CallMeBot',
+  },
+];
+
+const specs = [
+  ['App', 'Next.js 14 · TypeScript'],
+  ['Data', 'Supabase · RLS on every read'],
+  ['Model', 'Groq · gpt-oss-120b'],
+  ['Scheduler', 'FSRS-4.5-style'],
+  ['Deploy', 'Vercel · two daily crons'],
+];
+---
+
+<section class="section section--tight live" id="live">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">02 — Live product</span>
+      <h2 class="display">Solve once.<br />Remember it.</h2>
+      <p class="sec-head__note">
+        The only thing on this page you can use right now.
+      </p>
+    </div>
+
+    <div class="live__body">
+      <div class="live__copy reveal">
+        <p class="live__lede">
+          LeetCode rewards the solve. It does not reward remembering the problem three weeks later.
+        </p>
+
+        <p class="live__text">
+          LeetLog imports the submissions you have already accepted and has a model write an
+          <em>essence card</em> from the code you actually submitted — the pattern, the intuition,
+          your approach, the complexity, the gotchas. FSRS then schedules the next review from your
+          own recall rating, so the queue follows what is fading rather than a fixed calendar.
+        </p>
+
+        <p class="live__text">
+          It is a working product, not a prototype: authentication, row-level security on every
+          read, and a digest you can point at email or WhatsApp.
+        </p>
+
+        <div class="live__actions">
+          <a class="btn btn--solid" href="https://leetlog-tau.vercel.app" target="_blank" rel="noopener">
+            Open LeetLog <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="live__source link link--mono" href="https://github.com/AmarthyaT/leetlog" target="_blank" rel="noopener">
+            Source <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <dl class="live__specs">
+          {specs.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <figure class="loop reveal">
+        <figcaption class="loop__head">
+          <span>Fig. 05 — The revision loop</span>
+          <span class="loop__live"><i aria-hidden="true"></i> Live</span>
+        </figcaption>
+
+        <ol class="loop__steps">
+          {loop.map((step) => (
+            <li class="loop__step">
+              <span class="loop__num">{step.num}</span>
+              <div class="loop__step-body">
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+              <span class="loop__tag">{step.tag}</span>
+            </li>
+          ))}
+        </ol>
+
+        <div class="heat">
+          <div class="heat__head">
+            <span>Twelve weeks of review load</span>
+            <span>Schematic</span>
+          </div>
+
+          <div class="heat__grid" aria-hidden="true">
+            {weeks.map((week) =>
+              week.map((level) => <i class={`heat__cell heat__cell--${level}`}></i>)
+            )}
+          </div>
+
+          <div class="heat__legend" aria-hidden="true">
+            <span>Less</span>
+            <i class="heat__cell heat__cell--0"></i>
+            <i class="heat__cell heat__cell--1"></i>
+            <i class="heat__cell heat__cell--2"></i>
+            <i class="heat__cell heat__cell--3"></i>
+            <i class="heat__cell heat__cell--4"></i>
+            <span>More</span>
+          </div>
+        </div>
+
+        <figcaption class="loop__cap">
+          The loop LeetLog runs on every sync. The heatmap is illustrative; it is not a screenshot
+          and contains no user data.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .live__body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(32px, 5vw, 80px);
+    padding-top: clamp(34px, 4vw, 54px);
+    align-items: start;
+  }
+
+  .live__lede {
+    font-family: var(--f-serif);
+    font-size: clamp(19px, 1.9vw, 24px);
+    font-style: italic;
+    line-height: 1.4;
+    max-width: 33ch;
+  }
+
+  .live__text {
+    margin-top: 1.05em;
+    max-width: 48ch;
+    font-family: var(--f-serif);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .live__text em {
+    color: var(--ink);
+  }
+
+  .live__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: clamp(26px, 3vw, 36px);
+  }
+
+  .live__source {
+    color: var(--ink-soft);
+  }
+
+  .live__specs {
+    margin-top: clamp(28px, 3.4vw, 42px);
+    border-top: 1px solid var(--rule);
+  }
+
+  .live__specs > div {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 14px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .live__specs dt {
+    font-family: var(--f-mono);
+    font-size: 9px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 2px;
+  }
+
+  .live__specs dd {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- figure ---------- */
+
+  .loop {
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-raise);
+  }
+
+  .loop__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .loop__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent-ink);
+  }
+
+  .loop__live i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: live-pulse 2.6s var(--ease) infinite;
+  }
+
+  @keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+
+  .loop__steps {
+    list-style: none;
+  }
+
+  .loop__step {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 14px;
+    padding: 16px 16px 17px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .loop__num {
+    font-family: var(--f-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    padding-top: 3px;
+  }
+
+  .loop__step h3 {
+    font-family: var(--f-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .loop__step p {
+    margin-top: 5px;
+    max-width: 44ch;
+    font-family: var(--f-serif);
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .loop__tag {
+    align-self: start;
+    padding-top: 3px;
+    font-family: var(--f-mono);
+    font-size: 8px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  /* ---------- heatmap ---------- */
+
+  .heat {
+    padding: 14px 16px 16px;
+  }
+
+  .heat__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-family: var(--f-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .heat__grid {
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 3px;
+    height: clamp(98px, 12vw, 138px);
+  }
+
+  .heat__cell {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: rgba(17, 17, 16, 0.06);
+  }
+
+  .heat__cell--1 { background: rgba(217, 58, 31, 0.16); }
+  .heat__cell--2 { background: rgba(217, 58, 31, 0.34); }
+  .heat__cell--3 { background: rgba(217, 58, 31, 0.58); }
+  .heat__cell--4 { background: var(--accent); }
+
+  .heat__legend {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    font-family: var(--f-mono);
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .heat__legend span {
+    margin-inline: 3px;
+  }
+
+  .heat__legend .heat__cell {
+    width: 9px;
+    height: 9px;
+  }
+
+  .loop__cap {
+    padding: 10px 14px 12px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--f-serif);
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 980px) {
+    .live__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .live__lede {
+      max-width: 40ch;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .loop__step {
+      grid-template-columns: 26px minmax(0, 1fr);
+    }
+
+    .loop__tag {
+      grid-column: 2;
+      padding-top: 4px;
+    }
+
+    .heat__grid {
+      height: 92px;
+    }
+  }
+</style>
