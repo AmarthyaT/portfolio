@@ -18,6 +18,11 @@ node_modules/
 # working documents — never part of the site
 PLAN.md
 portfolio-kit/
+verdict-evals/
+
+# unrelated local projects living in this folder
+ai-engineering-brief/
+model vis/
 
 # os / editor
 .DS_Store
